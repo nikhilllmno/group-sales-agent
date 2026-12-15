@@ -1,0 +1,10 @@
+{
+  "framework": null,
+  "installCommand": "echo prebuilt",
+  "buildCommand": "echo prebuilt",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/console/(.*)", "destination": "/console/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

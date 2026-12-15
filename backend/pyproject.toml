@@ -1,0 +1,23 @@
+[project]
+name = "gsa"
+version = "0.1.0"
+description = "AI group sales agent — deterministic engines + orchestrator"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=1.2.0",
+    "fastapi>=0.141.1",
+    "fpdf2>=2.8.8",
+    "python-dotenv>=1.2.3",
+    "requests>=2.34.2",
+    "uvicorn>=0.52.4",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

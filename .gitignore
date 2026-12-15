@@ -1,0 +1,40 @@
+
+# Env / credentials
+.env
+.env.local
+.env.*.local
+
+# InsForge & AI agent skills
+.insforge
+.agent
+.agents
+.augment
+.claude
+.cline
+.github/copilot*
+.kilocode
+.qoder
+.qwen
+.roo
+.trae
+.windsurf
+
+# Build output and dependencies
+node_modules/
+.venv/
+dist/
+site/public/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.tsbuildinfo
+.DS_Store
+
+# Local-only material
+group_sales_agent-main/
+.archify/
+/*.png
+*.sqlite3
+*.db
+*.log
+frontend/
