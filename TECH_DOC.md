@@ -126,6 +126,22 @@ client msg ─▶ Planner(LLM) ─▶ Plan v(n) {fields, assumptions, open, narr
 - Env: `SLACK_BOT_TOKEN`, `SLACK_SIGNING_SECRET`, `SLACK_CHANNEL_ID`, `SLACK_OWNER_IDS`. Until set,
   escalations are marked `escalation_failed` (no holding email is sent).
 
+## 1.10 Local Postgres (2026-12-15, InsForge shut down)
+
+InsForge is winding down: the project is paused and restores are closed. The backend now runs on any
+Postgres through `adapters/postgres.py`, chosen when `GSA_DATABASE_URL` is set (`settings.make_db()`);
+without it the old InsForge adapter is used.
+
+```bash
+brew services start postgresql@17 && createdb group_sales
+for f in migrations/*.sql; do psql -v ON_ERROR_STOP=1 -d group_sales -f "$f"; done
+echo 'GSA_DATABASE_URL=postgresql:///group_sales' >> .env
+cd backend && PYTHONPATH=src uv run python scripts/seed_inventory.py /tmp/inventory_backup.json
+uv run python scripts/seed_scenarios.py   # 10 demo leads; needs ANTHROPIC_API_KEY with credit
+```
+
+Not yet migrated: console sign-in (InsForge email codes; use `GSA_AUTH_DISABLED=1` locally) and hosting.
+
 ## 1. The invariant at the tool boundary (most important)
 The orchestrator is an LLM, so **it must never compute or retype a number.** Enforcement:
 - Every figure is produced by a deterministic tool (`build_quote`, `compute_discount`,

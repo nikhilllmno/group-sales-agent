@@ -9,8 +9,7 @@ import os
 import time
 from datetime import datetime, timezone
 
-from gsa.adapters.insforge import InsForgeDB
-from gsa.settings import env
+from gsa.settings import env, make_db
 
 _SRC_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # .../src/gsa
 
@@ -246,7 +245,7 @@ DET_TOOLS: list[dict] = [
              "A shortfall on any night shows as 'Inventory short' in the manager note."]},
 ]
 
-_db = InsForgeDB()
+_db = make_db()
 
 
 def _source_whitelist() -> set[str]:

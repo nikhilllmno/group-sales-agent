@@ -11,13 +11,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from gsa.adapters.insforge import InsForgeDB  # noqa: E402
+from gsa.settings import make_db  # noqa: E402
 from gsa.agent.orchestrator import GroupSalesAgent  # noqa: E402
 from gsa.config import wyndham  # noqa: E402
 from gsa.config.wyndham_scenarios import SCENARIOS  # noqa: E402
 from gsa.settings import require  # noqa: E402
 
-db = InsForgeDB()
+db = make_db()
 agent = GroupSalesAgent(db, wyndham)
 now = datetime.now(timezone.utc).isoformat()
 

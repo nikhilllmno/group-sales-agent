@@ -24,7 +24,6 @@ from pydantic import BaseModel
 
 from gsa.adapters import slack
 from gsa.adapters.email_gmail import GmailEmailAdapter
-from gsa.adapters.insforge import InsForgeDB
 from gsa.agent import compose, correct, query_agent, registry
 from gsa.agent.guest_queries import QueryDesk
 from gsa.agent.outbox import send_in_thread
@@ -33,7 +32,7 @@ from gsa.agent.pdf import build_proposal_pdf
 from gsa.agent.orchestrator import GroupSalesAgent, _quote_json, quote_from_json
 from gsa.auth import current_user
 from gsa.config import runtime
-from gsa.settings import env, insforge_conn, require
+from gsa.settings import env, insforge_conn, make_db, require
 
 
 class RefineIn(BaseModel):
@@ -100,7 +99,7 @@ _ORIGINS = [o.strip() for o in (env("GSA_CONSOLE_ORIGIN") or "").split(",") if o
 app.add_middleware(CORSMiddleware, allow_origins=_ORIGINS + ["http://localhost:5173", "http://localhost:5174"],
                    allow_methods=["*"], allow_headers=["*"])
 
-db = InsForgeDB()
+db = make_db()
 agent = GroupSalesAgent(db, lambda: runtime.hotel_config(db))
 email = GmailEmailAdapter()
 desk = QueryDesk(db, email, slack)

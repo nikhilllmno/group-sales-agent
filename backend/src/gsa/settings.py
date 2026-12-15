@@ -33,3 +33,13 @@ def insforge_conn() -> tuple[str, str]:
         if base and key:
             return base.rstrip("/"), key
     return require("INSFORGE_BASE_URL").rstrip("/"), require("INSFORGE_API_KEY")
+
+
+def make_db():
+    """Postgres when GSA_DATABASE_URL is set, otherwise the InsForge REST API."""
+    url = env("GSA_DATABASE_URL")
+    if url:
+        from gsa.adapters.postgres import PostgresDB
+        return PostgresDB(url)
+    from gsa.adapters.insforge import InsForgeDB
+    return InsForgeDB()

@@ -5,11 +5,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from gsa.adapters.insforge import InsForgeDB  # noqa: E402
+from gsa.settings import make_db  # noqa: E402
 from gsa.agent.orchestrator import GroupSalesAgent  # noqa: E402
 from gsa.config import wyndham  # noqa: E402
 
-agent = GroupSalesAgent(InsForgeDB(), wyndham)
+agent = GroupSalesAgent(make_db(), wyndham)
 
 ENQUIRIES = [
     ("globex-2027", "ryan@globex.example", "National sales conference",

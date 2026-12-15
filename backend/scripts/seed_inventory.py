@@ -9,7 +9,7 @@ Run: cd backend && PYTHONPATH=src uv run python scripts/seed_inventory.py <backu
 import json
 import sys
 
-from gsa.adapters.insforge import InsForgeDB
+from gsa.settings import make_db
 from gsa.adapters.pms_insforge import SPACE_UNITS
 from gsa.config import runtime
 
@@ -30,7 +30,7 @@ def rows(cfg) -> list[dict]:
 
 
 def main(backup: str) -> None:
-    db = InsForgeDB()
+    db = make_db()
     cfg = runtime.hotel_config(db)
     assert sum(ROOM_TOTALS.values()) == cfg.FORECAST_CAPACITY
     old = db.select("gs_pms_inventory", hotel_id=HOTEL, limit=100000)
